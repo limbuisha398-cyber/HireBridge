@@ -84,3 +84,14 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+ONLINE = str(BASE_DIR).startswith("/home/")   # true on PythonAnywhere
+
+DEBUG = not ONLINE
+ALLOWED_HOSTS = ["anupa.pythonanywhere.com", "localhost", "127.0.0.1"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+if ONLINE:
+    DATABASES = {"default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }}
