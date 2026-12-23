@@ -87,7 +87,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 ONLINE = str(BASE_DIR).startswith("/home/")   # true on PythonAnywhere
 
 DEBUG = not ONLINE
-ALLOWED_HOSTS = ["anupa.pythonanywhere.com", "localhost", "127.0.0.1"]
+ALLOWED_HOSTS = ["hirebridge.pythonanywhere.com", "localhost", "127.0.0.1"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 if ONLINE:
