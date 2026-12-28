@@ -1,4 +1,4 @@
-﻿import re
+import re
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
@@ -79,7 +79,19 @@ def dashboard(request):
         {'profile': profile, 'resumes': resumes}
     )
 
+@login_required
+def resume_detail(request, resume_id):
+    resume = get_object_or_404(
+        Resume,
+        id=resume_id,
+        user__user=request.user
+    )
 
+    return render(
+        request,
+        'resume_detail.html',
+        {'resume': resume}
+    )
 @login_required
 def delete_resume(request, resume_id):
     profile, created = UserProfile.objects.get_or_create(user=request.user)
