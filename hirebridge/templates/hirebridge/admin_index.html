@@ -1,0 +1,6 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+  <p><a class="button" href="{% url 'admin_report' %}">Generate Top 5 Report</a></p>
+  {{ block.super }}
+{% endblock %}
