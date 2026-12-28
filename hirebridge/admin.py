@@ -1,44 +1,111 @@
+
 from django.contrib import admin
 from .models import (
-    UserProfile, UserPhone, AdminProfile, AdminPhone, Resume, Education,
-    Skill, WorkExperience, Project, Certification, CVUpload, CVScore,
-    Suggestion, ScoringCriteria, ScoreDetail, Application,
+    UserProfile,
+    UserPhone,
+    AdminProfile,
+    AdminPhone,
+    Resume,
+    Education,
+    Skill,
+    WorkExperience,
+    Project,
+    Certification,
+    CVUpload,
+    ScoringCriteria,
+    CVScore,
+    Suggestion,
+    ScoreDetail,
+    Application,
 )
 
-admin.site.site_header = "HireBridge Admin"
-admin.site.site_title = "HireBridge"
-admin.site.index_title = "Dashboard"
-admin.site.site_url = "/report/"   # "View site" opens the report
-admin.site.index_template = "hirebridge/admin_index.html"
 
-@admin.register(Application)
-class ApplicationAdmin(admin.ModelAdmin):
-    list_display = ('user', 'position', 'status', 'application_date')
-    list_editable = ('status',)
-    list_filter = ('status',)
-    search_fields = ('user__user__username', 'position')
-
-
+# CVScore Admin
 @admin.register(CVScore)
 class CVScoreAdmin(admin.ModelAdmin):
-    list_display = ('resume', 'score', 'scored_date')
-    ordering = ('-score',)
+    list_display = ('id', 'resume', 'score', 'scored_date')
+    search_fields = ('resume__title',)
+    list_filter = ('scored_date',)
+
+
+# Other Models
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'address')
+    search_fields = ('user__username',)
+
+
+@admin.register(UserPhone)
+class UserPhoneAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user_profile')
+
+
+@admin.register(AdminProfile)
+class AdminProfileAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user')
+
+
+@admin.register(AdminPhone)
+class AdminPhoneAdmin(admin.ModelAdmin):
+    list_display = ('id',)
+
+
+@admin.register(Resume)
+class ResumeAdmin(admin.ModelAdmin):
+    list_display = ('id', 'title', 'user')
+    search_fields = ('title',)
+
+
+@admin.register(Education)
+class EducationAdmin(admin.ModelAdmin):
+    list_display = ('id', 'resume')
+
+
+@admin.register(Skill)
+class SkillAdmin(admin.ModelAdmin):
+    list_display = ('id', 'resume')
+
+
+@admin.register(WorkExperience)
+class WorkExperienceAdmin(admin.ModelAdmin):
+    list_display = ('id', 'resume')
+
+
+@admin.register(Project)
+class ProjectAdmin(admin.ModelAdmin):
+    list_display = ('id', 'resume')
+
+
+@admin.register(Certification)
+class CertificationAdmin(admin.ModelAdmin):
+    list_display = ('id', 'resume')
+
+
+@admin.register(CVUpload)
+class CVUploadAdmin(admin.ModelAdmin):
+    list_display = ('id',)
+
+
+@admin.register(ScoringCriteria)
+class ScoringCriteriaAdmin(admin.ModelAdmin):
+    list_display = ('id',)
+
+
+@admin.register(Suggestion)
+class SuggestionAdmin(admin.ModelAdmin):
+    list_display = ('id',)
 
 
 @admin.register(ScoreDetail)
 class ScoreDetailAdmin(admin.ModelAdmin):
-    list_display = ('name', 'criteria', 'obtained_score')
-    list_filter = ('criteria',)
-    search_fields = ('cv_score__resume__user__user__username',)
-    ordering = ('-obtained_score',)
-
-    @admin.display(description='Name')
-    def name(self, obj):
-        return obj.cv_score.resume.user
+    list_display = ('id',)
 
 
-admin.site.register([
-    UserProfile, UserPhone, AdminProfile, AdminPhone, Resume, Education,
-    Skill, WorkExperience, Project, Certification, CVUpload,
-    Suggestion, ScoringCriteria,
-])
+@admin.register(Application)
+class ApplicationAdmin(admin.ModelAdmin):
+    list_display = ('id',)
+
+
+admin.site.site_header = "HireBridge Administration"
+admin.site.site_title = "HireBridge Admin"
+admin.site.index_title = "Resume Screening Management"
