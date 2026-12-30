@@ -2,8 +2,7 @@ from pathlib import Path
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-SECRET_KEY = 'django-insecure-w^jlebd)=ao41o&s86wx010c*%@1$wx!km2ek(%%1dcfrsq6mn'
+SECRET_KEY = config('SECRET_KEY')
 
 DEBUG = True
 
