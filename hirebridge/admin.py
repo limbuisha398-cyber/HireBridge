@@ -434,3 +434,51 @@ for model in other_models:
 admin.site.site_header = "HireBridge Administration"
 admin.site.site_title = "HireBridge Admin"
 admin.site.index_title = "Resume Screening Management"
+
+
+# ===== List मा user को नाम र विवरण देखाउने =====
+
+def full_name(user):
+    return user.get_full_name() or user.username
+
+
+def add_name_column(model, path, fields):
+    # path: यो model बाट User सम्म पुग्ने बाटो
+    def candidate(self, obj):
+        user = obj
+        for part in path.split("__"):
+            user = getattr(user, part)
+        return full_name(user)
+
+    candidate.short_description = "Name"
+    candidate.admin_order_field = f"{path}__username"
+
+    options = {
+        "candidate": candidate,
+        "list_display": ("candidate",) + fields,
+        "list_select_related": (path,),
+        "search_fields": (
+            f"{path}__username",
+            f"{path}__first_name",
+            f"{path}__last_name",
+        ),
+    }
+    admin.site.unregister(model)
+    admin.site.register(model, type(f"{model.__name__}Admin", (admin.ModelAdmin,), options))
+
+
+RESUME = "resume__user__user"
+SCORE = "cv_score__resume__user__user"
+
+add_name_column(Education, RESUME, ("degree", "institution", "start_date", "end_date"))
+add_name_column(Skill, RESUME, ("skill_name", "skill_level"))
+add_name_column(Certification, RESUME, ("certification_name", "issuing_organization", "issue_date"))
+add_name_column(Project, RESUME, ("project_name", "technologies_used"))
+add_name_column(WorkExperience, RESUME, ("job_title", "company_name", "start_date", "end_date"))
+add_name_column(CVUpload, RESUME, ("file_name", "upload_date"))
+add_name_column(Resume, "user__user", ("title", "status", "date_created"))
+add_name_column(Application, "user__user", ("position", "status", "application_date"))
+add_name_column(UserPhone, "user_profile__user", ("phone_number",))
+add_name_column(AdminPhone, "admin_profile__user", ("phone_number",))
+add_name_column(ScoreDetail, SCORE, ("criteria", "obtained_score"))
+add_name_column(Suggestion, SCORE, ("suggestion_text", "suggestion_date"))
