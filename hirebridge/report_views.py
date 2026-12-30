@@ -31,7 +31,7 @@ def admin_report(request):
         F('rank_score').desc(nulls_last=True), 'application_date'
     )[:100])
 
-    return render(request, 'hirebridge/report.html', {
+    return render(request, 'report.html', {
         'applications': ranked,
         'top5': [a for a in ranked if a.rank_score is not None][:5],
         'criteria_list': ScoringCriteria.objects.all(),

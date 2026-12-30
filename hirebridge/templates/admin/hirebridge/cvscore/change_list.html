@@ -1,7 +1,6 @@
 {% extends "admin/change_list.html" %}
 
 {% block object-tools-items %}
-  <li><a href="{% url 'admin:hirebridge_top100' %}">Top 100 report</a></li>
-  <li><a href="{% url 'admin:hirebridge_top5' %}">Top 5 by criteria</a></li>
+  <li><a href="{% url 'admin_report' %}">Top 100 / Top 5 report</a></li>
   {{ block.super }}
 {% endblock %}

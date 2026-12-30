@@ -42,3 +42,16 @@
       {% for a in applications %}
         <tr>
           <td>{{ forloop.counter }}</td>
+          <td>{{ a.user }}</td>
+          <td>{{ a.position }}</td>
+          <td>{{ a.rank_score|default_if_none:"-" }}</td>
+          <td>{{ a.get_status_display }}</td>
+          <td><a href="{% url 'admin:hirebridge_application_change' a.id %}">Open</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">No applications yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
