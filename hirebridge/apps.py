@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class HirebridgeConfig(AppConfig):
-    name = 'hirebridge'
+     default_auto_field = 'django.db.models.AutoField'
+     name = 'hirebridge'

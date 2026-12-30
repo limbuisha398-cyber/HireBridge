@@ -2,5 +2,10 @@
 
 {% block content %}
   <h2>HireBridge Admin</h2>
+  <p>
+    <a class="button" href="{% url 'admin_report' %}">
+      Generate Top 5 Report
+    </a>
+  </p>
   {{ block.super }}
 {% endblock %}
